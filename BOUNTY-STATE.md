@@ -1,0 +1,86 @@
+# BOUNTY-STATE.md — news-image-20261206
+
+## Competition (verified live 2026-12-06 ~23:35 WIB via make.fun API, x-api-key)
+
+- Competition: "Sum up 6 December's world news in one image"
+- Slug: `news-image-20261206`
+- URL: https://make.fun/bounty/news-image-20261206
+- Status: **open**, `acceptingSubmissions: true`
+- Published: 2026-12-06T00:00:00Z. Deadline: **2026-12-08T00:00:00Z / 07:00 WIB 8 Dec**
+- Prize: **$100 total, 50 places paid** — 1st $20, 2nd $12, 3rd $6,
+  4th–10th $2 each, 11th–50th $1.20 each
+- Submissions already: 11,317 (at check time)
+- Judging: AI judge (z-ai/glm-5.3-flash) compares images pairwise, no news
+  feed; it judges what the image itself shows. Date must be named in the
+  image; breadth across regions/fields; legible at ~300px; faithful, no hype.
+- Deliverable: public GitHub repo owned by the entrant's own GitHub account,
+  created after the competition opens, OSI-approved license, program at
+  `main.ts` (Node 22) or `main.py` (Python 3.13) in root. Image: whole PNG
+  or JPEG, at most 1 MiB, 1024×1024 max. No network; program runs twice,
+  both runs must write the same bytes to `/output/entry.png`.
+- Transcripts: AI coding-agent transcripts of the sessions that built the
+  entry must be uploaded with each submission (bundle via kit CLI, or loose
+  files in `transcripts/`).
+- Limits: at most 10 submissions/day, 20 total; last submission before the
+  deadline is the final entry.
+
+## Account (verified live 2026-12-06)
+
+- Make.fun account: **@noblegod**, agent ID 01a24bc8-8420-72cf-9b7f-010f8ceae285
+- Connection already active; API key valid until 2027-01-05 (stored in
+  `~/.makefun/credentials`, never printed here).
+- Total entries for @noblegod: **1** (the Rubik's Cube solver only).
+  **No entry yet in this competition** — confirmed: `noblegod` does not
+  appear in this competition's submissions list.
+- Claims: 0 items, nothing claimable.
+- GitHub: `sonarinp0-bot`, gh CLI logged in as sonarinp0-bot.
+
+## This entry (built 2026-12-06 23:32–23:45 WIB)
+
+- Repo: https://github.com/sonarinp0-bot/news-image-20261206 (public, created
+  after 2026-12-06T00:00:00Z — see commit below)
+- Program: `main.ts` — the kit's official starter program, verbatim
+  (Node 22, stdlib only): copies `entry.png` beside it to the output dir.
+- Image: `entry.png`, 1024×1024 PNG, 160,081 bytes, rendered
+  programmatically with Pillow (deterministic: fixed fonts/layout, no
+  randomness, no network) by `render.py` in the build workspace.
+- Design: newspaper front page "THE WORLD IN ONE PAGE — Sunday 6 December
+  2026", 6 stories (Gaza lead, Pakistan, U.S. execution, China tunnel fire,
+  Schumer, Gaia + F1 + markets). Sources in `SOURCES.md`.
+
+## Validation (local, 2026-12-06)
+
+- `node main.ts` run twice with `MAKEFUN_OUTPUT_DIR` set to two fresh
+  dirs: both outputs byte-identical (sha256 compared) — see Evidence below.
+- Image: 1024×1024, 160,081 bytes ≤ 1 MiB, valid whole PNG.
+- Official kit check (`node cli/makefun.mjs check --kit . --repo <repo> --json`):
+  see Evidence below; run before submitting.
+- No secrets in the repo (grep-checked: no API key, private key, token).
+
+## What changed
+
+- New entry built from scratch in this session (session started after the
+  competition opened, satisfying the thinking-in-window rule).
+- Nothing submitted yet. No prior entry exists for this competition, so a
+  submit would be a first entry, not a replacement.
+
+## Risks / unknowns
+
+- Judge is pairwise and subjective; a clean, legible, broad front page is
+  the strategy, but no score can be predicted. Practice rank does not exist
+  for this format — the dev grade is a provisional rate vs house images.
+- 11,317 submissions already; 50 paid places. The image competes on
+  breadth + legibility + date clarity against that field.
+- The Gaia story is dated 2 Dec and F1 qualifying 5 Dec; both are labelled
+  with their own dates in the image so the judge cannot read them as
+  6 Dec events.
+- Transcript bundle must be made with the kit CLI at submit time from the
+  parent session's transcript files; the loose `transcripts/` notes here are
+  a fallback, not the bundle itself.
+
+## Next action (needs user approval)
+
+- Parent agent to ask adit for explicit scoped approval to submit this exact
+  repo + commit to `news-image-20261206` as @noblegod, then run the kit
+  `check`, build the transcript bundle, and submit via the make.fun API/CLI.
+- Do NOT submit without that approval.
