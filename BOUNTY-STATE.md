@@ -39,11 +39,13 @@
 
 - Repo: https://github.com/sonarinp0-bot/news-image-20261206 (public, created
   after 2026-12-06T00:00:00Z — see commit below)
-- Program: `main.ts` — the kit's official starter program, verbatim
-  (Node 22, stdlib only): copies `entry.png` beside it to the output dir.
+- Program: `main.ts` — written for this entry (Node 22, stdlib only):
+  checks the PNG header against the gate, copies `entry.png` beside it to
+  the output dir, and verifies the copy is byte-identical. NOT the kit
+  starter copied verbatim — the starter was read for reference only.
 - Image: `entry.png`, 1024×1024 PNG, 160,081 bytes, rendered
   programmatically with Pillow (deterministic: fixed fonts/layout, no
-  randomness, no network) by `render.py` in the build workspace.
+  randomness, no network) by `render.py`, which is also in the repo.
 - Design: newspaper front page "THE WORLD IN ONE PAGE — Sunday 6 December
   2026", 6 stories (Gaza lead, Pakistan, U.S. execution, China tunnel fire,
   Schumer, Gaia + F1 + markets). Sources in `SOURCES.md`.

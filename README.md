@@ -30,10 +30,13 @@ in `SOURCES.md` and in the image footer. No invented quotes, no fake dates.
 
 ## How the program works
 
-`main.ts` (Node 22, standard library only — the kit's starter program) copies
-`entry.png` beside it to `/output/entry.png`. The image is drawn
-programmatically and stored in this repo; the program does no network access
-and writes identical bytes on every run.
+`main.ts` (Node 22, standard library only, written for this entry) copies
+`entry.png` beside it to `/output/entry.png`, after checking the PNG header
+so the picture is within the gate (at most 1 MiB, 1024×1024). The image is
+drawn programmatically by `render.py` (Pillow, fixed fonts and layout, no
+randomness, no network) and stored in this repo; the program does no network
+access and writes identical bytes on every run. Re-render with
+`python3 render.py`.
 
 Local check:
 
@@ -46,6 +49,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 - `main.ts` — the entry program (copies `entry.png` to the output dir)
 - `entry.png` — the 1024×1024 front-page image (160,081 bytes)
+- `render.py` — the script that draws `entry.png` (run it to re-render)
 - `SOURCES.md` — news sources for every story in the image
 - `BOUNTY-STATE.md` — verified competition facts, validation evidence, risks
 - `transcripts/` — build-session notes for the transcript bundle
