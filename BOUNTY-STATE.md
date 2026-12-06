@@ -53,11 +53,22 @@
 ## Validation (local, 2026-12-06)
 
 - `node main.ts` run twice with `MAKEFUN_OUTPUT_DIR` set to two fresh
-  dirs: both outputs byte-identical (sha256 compared) — see Evidence below.
+  dirs: both outputs byte-identical, sha256
+  `0ac00bef8ddac31813234edcd6fdbb6e136f602e18e04cd0d54a63a04c70f41a`
+  (same as the repo's `entry.png`).
 - Image: 1024×1024, 160,081 bytes ≤ 1 MiB, valid whole PNG.
-- Official kit check (`node cli/makefun.mjs check --kit . --repo <repo> --json`):
-  see Evidence below; run before submitting.
+- Official kit check (`node cli/makefun.mjs check --kit . --repo <repo> --json`,
+  commit 43cdda08ab4bcae72a0f24750d2653e695303386): pass — competition_open,
+  snapshot (8 files, 187,000 bytes approx.), license_osi (MIT), entrypoint
+  (main.ts, node22). Overall `ok: false` ONLY because transcripts_present
+  fails — no transcript bundle was passed to `check`; the bundle is made
+  at submit time from the parent session (see Risks). Submission-phase
+  checks (repo_public, repo_owner, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot) are checked by the site at submit; all are satisfied
+  as verified below: repo is public, owner sonarinp0-bot, created
+  2026-12-06T16:35:41Z (after the 00:00Z open), commit pushed to master.
 - No secrets in the repo (grep-checked: no API key, private key, token).
+  The only "x-api-key" hits are the header name in prose, not a value.
 
 ## What changed
 
